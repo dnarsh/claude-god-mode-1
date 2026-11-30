@@ -373,7 +373,7 @@ if [ -f "$SHELL_RC" ] && grep -q "ENABLE_LSP_TOOL=1" "$SHELL_RC"; then
     else
       # Portable in-place edit (BSD vs GNU sed)
       tmp_rc="$(mktemp)"
-      grep -v "^export ENABLE_LSP_TOOL=1$" "$SHELL_RC" > "$tmp_rc"
+      grep -v "^export ENABLE_LSP_TOOL=1$" "$SHELL_RC" > "$tmp_rc" || [ "$?" -eq 1 ]
       cat "$tmp_rc" > "$SHELL_RC"
       rm -f "$tmp_rc"
     fi
